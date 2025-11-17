@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Planejamento I TG</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo customizado para a checkbox quando marcada */
+        .task-card.completed {
+            border-left-color: #22c55e; /* green-500 */
+            background-color: #f0fdf4; /* green-50 */
+        }
+        .task-card.completed .task-title {
+            text-decoration: line-through;
+            color: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+
+    <main class="max-w-5xl mx-auto space-y-8">
+
+        <!-- Cabeçalho -->
+        <header class="text-center">
+            <h1 class="text-3xl font-bold text-gray-800">Dashboard de Planejamento</h1>
+            <p class="text-xl text-gray-500 mt-1">Novembro 2025</p>
+        </header>
+
+        <!-- Seção de KPIs (Indicadores Chave) -->
+        <section>
+            <h2 class="text-2xl font-bold text-gray-700 mb-4">Desempenho de Outubro</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                
+                <!-- KPI Card: Vendas Setembro -->
+                <div class="bg-white p-4 rounded-lg shadow-md border-l-4 border-blue-500">
+                    <h3 class="text-sm font-medium text-gray-500">Vendas (Setembro)</h3>
+                    <p class="text-3xl font-bold text-gray-800 mt-1">20</p>
+                    <p class="text-xs text-gray-400">Carros vendidos</p>
+                </div>
+
+                <!-- KPI Card: Vendas Outubro -->
+                <div class="bg-white p-4 rounded-lg shadow-md border-l-4 border-red-500">
+                    <h3 class="text-sm font-medium text-gray-500">Vendas (Outubro)</h3>
+                    <p class="text-3xl font-bold text-red-600 mt-1">14</p>
+                    <p class="text-xs text-gray-400">Queda de 30%</p>
+                </div>
+
+                <!-- KPI Card: Investimento Tráfego -->
+                <div class="bg-white p-4 rounded-lg shadow-md border-l-4 border-yellow-500">
+                    <h3 class="text-sm font-medium text-gray-500">Investimento (Tráfego)</h3>
+                    <p class="text-3xl font-bold text-gray-800 mt-1">R$ 400</p>
+                    <p class="text-xs text-gray-400">Valor total em Outubro</p>
+                </div>
+
+                <!-- KPI Card: Leads Gerados -->
+                <div class="bg-white p-4 rounded-lg shadow-md border-l-4 border-purple-500">
+                    <h3 class="text-sm font-medium text-gray-500">Leads (Tráfego)</h3>
+                    <p class="text-3xl font-bold text-gray-800 mt-1">~20</p>
+                    <p class="text-xs text-gray-400">Leads gerados em Outubro</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção de Próximas Etapas (Missões) - Baseado no seu exemplo -->
+        <section>
+            <h2 class="text-2xl font-bold text-gray-700 mb-3">Próximas Etapas (Missões)</h2>
+            
+            <!-- Barra de Progresso -->
+            <div class="mb-4">
+                <div class="flex justify-between mb-1">
+                    <span class="text-base font-medium text-gray-700">Progresso Total</span>
+                    <span class="text-sm font-medium text-gray-700" id="progress-text">0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-green-500 h-2.5 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Lista de Tarefas -->
+            <div class="space-y-3">
+
+                <!-- Tarefa 1 -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Definir Responsável pelo Marketing</span>
+                        <span class="block text-sm text-gray-600 mt-1">Ana deve conversar com Thiago para definir quem será o responsável pelo marketing e tráfego pago da loja.</span>
+                    </div>
+                </label>
+
+                <!-- Tarefa 2 -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Capacitação em Tráfego e Vídeo</span>
+                        <span class="block text-sm text-gray-600 mt-1">Ana deve assistir as aulas de edição de vídeo e de tráfego pago na plataforma G30.</span>
+                    </div>
+                </label>
+                
+                <!-- Tarefa 3 -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Enviar Links das Aulas</span>
+                        <span class="block text-sm text-gray-600 mt-1">Enviar para Ana o link da aula de tráfego do zero e o link da aula de edição de vídeo.</span>
+                    </div>
+                </label>
+
+                <!-- Tarefa 4 -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Alinhar com Thiago</span>
+                        <span class="block text-sm text-gray-600 mt-1">Explicar os pontos de melhoria sobre o desempenho de outubro e o tráfego pago diretamente para Thiago.</span>
+                    </div>
+                </label>
+
+                <!-- Tarefa 5 -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Agendar Reunião de Tráfego</span>
+                        <span class="block text-sm text-gray-600 mt-1">Após Ana definir o responsável, agendar uma reunião mais assertiva sobre o tráfego pago com Irley.</span>
+                    </div>
+                </label>
+
+                <!-- Tarefa 6 (Adicionada) -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Otimizar Anúncios no Gerenciador</span>
+                        <span class="block text-sm text-gray-600 mt-1">Deixar de 3 a 4 anúncios rodando no gerenciador, sendo no mínimo 1 de prova social ou conteúdo de alto valor.</span>
+                    </div>
+                </label>
+
+                <!-- Tarefa 7 (Adicionada) -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Priorizar Conteúdo em Vídeo</span>
+                        <span class="block text-sm text-gray-600 mt-1">Garantir que os conteúdos no Instagram e nos anúncios sejam, em grande parte, vídeos para melhorar o desempenho.</span>
+                    </div>
+                </label>
+
+                <!-- Tarefa 8 (Adicionada) -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Entrar em contato com os clientes</span>
+                        <span class="block text-sm text-gray-600 mt-1">Ligar para clientes antigos para convidá-los para a ação de Black Friday.</span>
+                    </div>
+                </label>
+
+                <!-- Tarefa 9 (Adicionada) -->
+                <label class="task-card flex items-start p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-400 cursor-pointer transition-all">
+                    <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500 mt-1">
+                    <div class="ml-3 flex-1">
+                        <span class="task-title block text-lg font-semibold text-gray-800">Entrar em contato com os clientes inativos</span>
+                        <span class="block text-sm text-gray-600 mt-1">Aplicar método de resgate (MAPA) para clientes antigos (mínimo 50 por dia).</span>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const totalTasks = checkboxes.length;
+
+            function updateProgress() {
+                const checkedTasks = document.querySelectorAll('.task-checkbox:checked').length;
+                const percentage = totalTasks > 0 ? Math.round((checkedTasks / totalTasks) * 100) : 0;
+                
+                progressBar.style.width = `${percentage}%`;
+                progressText.innerText = `${percentage}%`;
+            }
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const taskCard = e.target.closest('.task-card');
+                    if (e.target.checked) {
+                        taskCard.classList.add('completed');
+                        taskCard.classList.remove('border-yellow-400');
+                    } else {
+                        taskCard.classList.remove('completed');
+                        taskCard.classList.add('border-yellow-400');
+                    }
+                    updateProgress();
+                });
+            });
+
+            // Calcula o progresso inicial (caso alguma checkbox venha marcada)
+            updateProgress();
+        });
+    </script>
+
+</body>
+</html>
